@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Waheed — Shopify CRO & Redesign Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --border: #222222;
+    --accent: #00e5a0;
+    --accent2: #7c3aed;
+    --text: #f0f0f0;
+    --muted: #888888;
+    --soft: #333333;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 9px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.12) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-glow-2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+    top: 30%;
+    right: 10%;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,229,160,0.08);
+    border: 1px solid rgba(0,229,160,0.25);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    max-width: 820px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── STATS ── */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 12px 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 90px 5%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  /* ── PROBLEM BLOCK ── */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .problem-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+
+  .problem-card:hover { border-color: rgba(0,229,160,0.3); }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .problem-card:hover::before { opacity: 1; }
+
+  .problem-icon {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+
+  .problem-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .problem-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── APPROACH ── */
+  .approach-section { background: var(--surface); border-radius: 0; }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .approach-step {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    position: relative;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .approach-step:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,229,160,0.25);
+  }
+
+  .step-tag {
+    display: inline-block;
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+
+  .approach-step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .approach-step p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .step-items {
+    list-style: none;
+    margin-top: 16px;
+  }
+
+  .step-items li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .step-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  /* ── DELIVERABLES ── */
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+
+  .deliverable-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .deliverable-item:hover { border-color: rgba(0,229,160,0.3); }
+
+  .check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,229,160,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .check svg { width: 12px; height: 12px; }
+
+  .deliverable-item span {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .portfolio-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+
+  .portfolio-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,229,160,0.3);
+  }
+
+  .portfolio-thumb {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-thumb.cosmetics { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .portfolio-thumb.fashion { background: linear-gradient(135deg, #0f2027, #203a43); }
+  .portfolio-thumb.lifestyle { background: linear-gradient(135deg, #1a0a2e, #2d1b69); }
+
+  .portfolio-domain {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.06em;
+  }
+
+  .portfolio-info { padding: 22px 24px; }
+
+  .portfolio-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .portfolio-info p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .portfolio-tag {
+    display: inline-block;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.25);
+    color: #a78bfa;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    margin-top: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px rgba(0,229,160,0.3);
+  }
+
+  .timeline-week {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .timeline-item h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .timeline-item p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0,229,160,0.06), rgba(124,58,237,0.06));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 72px 5%;
+    text-align: center;
+    margin: 0 5% 90px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at center top, rgba(0,229,160,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .cta-info {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .cta-info-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .cta-info-item .dot-accent {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  footer .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--white);
+  }
+
+  footer .logo span { color: var(--accent); }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .stat { padding: 12px 20px; border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+    .stats-bar { flex-direction: column; align-items: center; }
+    .hero h1 { font-size: 2.2rem; }
+    footer { flex-direction: column; text-align: center; }
+    section { padding: 60px 5%; }
+  }
+
+  /* ── FULL WIDTH SECTIONS ── */
+  .full-width {
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .full-width > * {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .approach-wrap {
+    background: var(--surface);
+    padding: 90px 5%;
+  }
+
+  .approach-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MW<span>.</span></div>
+  <a href="https://www.upwork.com/freelancers/~01f4f8dbc83190fa13" target="_blank" class="nav-cta">Book a Call →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div>
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Available for this project
+    </div>
+    <h1>Your Shopify Store Should <em>Convert,</em> Not Just Look Good.</h1>
+    <p class="hero-sub">
+      A full CRO-driven redesign — homepage, PDP, cart drawer, mobile UX — built to increase AOV, reduce drop-off, and grow your revenue.
+    </p>
+    <div class="hero-actions">
+      <a href="#approach" class="btn-primary">See My Approach</a>
+      <a href="#portfolio" class="btn-ghost">View Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">15<span>+</span></div>
+    <div class="stat-label">Years on Shopify</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">190<span>+</span></div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">$2.2<span>k</span></div>
+    <div class="stat-label">Budget Match</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3–4<span>w</span></div>
+    <div class="stat-label">Estimated Timeline</div>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<section id="problem">
+  <div class="section-label reveal">The Real Problem</div>
+  <h2 class="section-title reveal">Most redesigns fix the look.<br>They ignore the revenue leak.</h2>
+  <p class="section-sub reveal">Here's where most Shopify stores silently lose money — and what I fix first.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">🛒</div>
+      <h3>Cart drawer abandonment</h3>
+      <p>No upsells, no urgency, no refill prompts. Customers reach the cart and leave without buying what they almost bought.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">📱</div>
+      <h3>Broken mobile UX</h3>
+      <p>60–70% of traffic is mobile. But most stores are built on desktop first, then squished down — and it shows.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">📄</div>
+      <h3>PDP that doesn't educate</h3>
+      <p>If the product page doesn't explain clearly what the product does and why it works, visitors won't trust it enough to buy.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">🔁</div>
+      <h3>No subscription strategy</h3>
+      <p>Refill and subscription prompts placed randomly — not at the right moment in the purchase journey to actually convert.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<div class="approach-wrap" id="approach">
+  <div class="approach-inner">
+    <div class="section-label reveal">My Approach</div>
+    <h2 class="section-title reveal">Revenue first. Design second.</h2>
+    <p class="section-sub reveal">Every design decision is tied to a conversion outcome — not just how it looks.</p>
+
+    <div class="approach-grid">
+      <div class="approach-step reveal">
+        <div class="step-tag">Week 1</div>
+        <h3>CRO Audit & Strategy</h3>
+        <p>Before anything is designed, I map your full customer journey and identify the exact drop-off points.</p>
+        <ul class="step-items">
+          <li>Heatmap & funnel analysis</li>
+          <li>Theme code review</li>
+          <li>AOV & subscription gap audit</li>
+          <li>Mobile UX friction mapping</li>
+        </ul>
+      </div>
+      <div class="approach-step reveal">
+        <div class="step-tag">Week 1–2</div>
+        <h3>Separate Mobile & Desktop Design</h3>
+        <p>Full Figma designs delivered for both breakpoints — homepage, PDP, and cart drawer — before a single line of code.</p>
+        <ul class="step-items">
+          <li>Homepage redesign (both views)</li>
+          <li>Product page with trust signals</li>
+          <li>Cart drawer with upsell layout</li>
+          <li>Subscription placement strategy</li>
+        </ul>
+      </div>
+      <div class="approach-step reveal">
+        <div class="step-tag">Week 2–3</div>
+        <h3>Theme Development</h3>
+        <p>Custom development on your existing theme — no page builders, no shortcuts, no drag-and-drop bloat.</p>
+        <ul class="step-items">
+          <li>Clean, fast Liquid code</li>
+          <li>AOV-focused upsell logic</li>
+          <li>Cart drawer optimization</li>
+          <li>Mobile-first build</li>
+        </ul>
+      </div>
+      <div class="approach-step reveal">
+        <div class="step-tag">Week 3–4</div>
+        <h3>QA, Launch & Handoff</h3>
+        <p>Full cross-device testing, speed optimization, and a clean launch — with 2 months of post-launch support included.</p>
+        <ul class="step-items">
+          <li>Cross-browser QA</li>
+          <li>Core Web Vitals check</li>
+          <li>Launch support</li>
+          <li>2 months free maintenance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELIVERABLES -->
+<section id="deliverables">
+  <div class="section-label reveal">What You Get</div>
+  <h2 class="section-title reveal">Everything included.<br>No surprises.</h2>
+  <p class="section-sub reveal">This is exactly what's in scope for the $2,239 budget.</p>
+
+  <div class="deliverables-grid">
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Shopify homepage redesign (mobile + desktop)</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Product page (PDP) redesign</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Cart drawer optimization + upsell logic</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Mobile-first UX improvements</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>AOV upsell & add-on strategy</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Subscription / refill placement strategy</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Shopify theme setup & custom development</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>CRO recommendations report</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>QA + launch support</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>30-min free strategy consultation</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>2 months free post-launch maintenance</span>
+    </div>
+    <div class="deliverable-item reveal">
+      <div class="check">
+        <svg viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#00e5a0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span>Figma design files handed off</span>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label reveal">Past Work</div>
+  <h2 class="section-title reveal">Stores I've built &amp; optimized.</h2>
+  <p class="section-sub reveal">Each one had a conversion problem. Here's what we fixed.</p>
+
+  <div class="portfolio-grid">
+    <div class="portfolio-card reveal">
+      <div class="portfolio-thumb cosmetics">
+        <span class="portfolio-domain">fieracosmetics.com</span>
+      </div>
+      <div class="portfolio-info">
+        <h4>Fiera Cosmetics</h4>
+        <p>Full PDP rebuild focused on product education, trust signals, and subscription upsell placement at peak purchase intent.</p>
+        <span class="portfolio-tag">CRO</span>
+        <span class="portfolio-tag">PDP</span>
+        <span class="portfolio-tag">Subscriptions</span>
+      </div>
+    </div>
+    <div class="portfolio-card reveal">
+      <div class="portfolio-thumb fashion">
+        <span class="portfolio-domain">naadam.co</span>
+      </div>
+      <div class="portfolio-info">
+        <h4>Naadam</h4>
+        <p>Cart drawer and mobile UX overhaul — restructured upsell logic and add-on placement to increase average order value.</p>
+        <span class="portfolio-tag">Cart Drawer</span>
+        <span class="portfolio-tag">AOV</span>
+        <span class="portfolio-tag">Mobile UX</span>
+      </div>
+    </div>
+    <div class="portfolio-card reveal">
+      <div class="portfolio-thumb lifestyle">
+        <span class="portfolio-domain">jungmaven.com</span>
+      </div>
+      <div class="portfolio-info">
+        <h4>Jungmaven</h4>
+        <p>Homepage and collection page redesign — clean conversion flow, mobile-first layout, and improved customer journey clarity.</p>
+        <span class="portfolio-tag">Homepage</span>
+        <span class="portfolio-tag">UX Design</span>
+        <span class="portfolio-tag">Mobile-First</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-label reveal">Timeline</div>
+  <h2 class="section-title reveal">3–4 weeks to launch.</h2>
+  <p class="section-sub reveal">Here's how we move from kick-off to a live, converting store.</p>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">Week 1</div>
+      <h4>Audit, Strategy & Discovery Call</h4>
+      <p>We audit your current store, map the customer journey, and agree on CRO priorities before touching any designs.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">Week 1–2</div>
+      <h4>Figma Designs — Mobile & Desktop</h4>
+      <p>Full designs for homepage, PDP, and cart drawer delivered separately for mobile and desktop. You approve before dev starts.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">Week 2–3</div>
+      <h4>Development on Your Existing Theme</h4>
+      <p>Clean Liquid code, upsell logic, cart drawer optimization, and mobile-first build — no page builders or shortcuts.</p>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"></div>
+      <div class="timeline-week">Week 3–4</div>
+      <h4>QA, Launch & 2 Months Support</h4>
+      <p>Cross-device QA, speed check, and a smooth launch. Two months of free maintenance follow every project I deliver.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section reveal" id="contact">
+  <h2>Let's talk about your store.</h2>
+  <p>One quick call is all it takes to figure out if we're the right fit — no sales pitch, just a straight conversation about your conversion gaps.</p>
+  <div class="cta-actions">
+    <a href="https://www.upwork.com/freelancers/~01f4f8dbc83190fa13" target="_blank" class="btn-primary">Reply on Upwork →</a>
+    <a href="#approach" class="btn-ghost">Review My Approach</a>
+  </div>
+  <div class="cta-info">
+    <div class="cta-info-item">
+      <span class="dot-accent"></span>
+      Free 30-min consultation included
+    </div>
+    <div class="cta-info-item">
+      <span class="dot-accent"></span>
+      2 months post-launch support
+    </div>
+    <div class="cta-info-item">
+      <span class="dot-accent"></span>
+      Certified Shopify Expert
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Muhammad Waheed<span>.</span></div>
+  <p>Certified Shopify Expert · 15 Years · 190+ Projects</p>
+  <p style="font-size:0.75rem;color:#555;">Proposal for Shopify Store Redesign & CRO</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger children in grids
+  document.querySelectorAll('.problem-grid, .approach-grid, .deliverables-grid, .portfolio-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((child, i) => {
+      child.style.transitionDelay = `${i * 80}ms`;
+    });
+  });
+</script>
+</body>
+</html>
